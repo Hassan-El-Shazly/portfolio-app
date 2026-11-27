@@ -1,48 +1,52 @@
-// Portfolio - JavaScript touches
-// 1. Dark / light theme toggle, saved in localStorage
-// 2. Mobile menu toggle
-// 3. Reveal sections on scroll (IntersectionObserver)
+// Portfolio - the only three things JavaScript does here.
+// 1. Light / dark theme, remembered in localStorage
+// 2. Mobile menu open and close
+// 3. Sections fade in when they scroll into view
 
-// ----- 1. Theme toggle -----
-// The chosen theme is saved so the page remembers it on the next visit.
-const root = document.documentElement;
-const themeToggle = document.getElementById('theme-toggle');
+// ----- 1. Theme -----
+// The chosen theme is saved, so the page remembers it on the next visit.
+const html = document.documentElement;
+const themeButton = document.getElementById('theme-toggle');
 
-root.dataset.theme = localStorage.getItem('theme') || 'dark';
+html.dataset.theme = localStorage.getItem('theme') || 'dark';
 
-themeToggle.addEventListener('click', () => {
-  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  root.dataset.theme = next;
-  localStorage.setItem('theme', next);
+themeButton.addEventListener('click', () => {
+  const nextTheme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+  html.dataset.theme = nextTheme;
+  localStorage.setItem('theme', nextTheme);
 });
 
 // ----- 2. Mobile menu -----
-const menuToggle = document.getElementById('menu-toggle');
+const menuButton = document.getElementById('menu-toggle');
 const navLinks = document.getElementById('nav-links');
 
-menuToggle.addEventListener('click', () => {
-  const open = navLinks.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', open);
+// One place that opens or closes the menu, used by the button and by the links.
+function setMenu(open) {
+  navLinks.classList.toggle('open', open);
+  menuButton.setAttribute('aria-expanded', open);
+}
+
+menuButton.addEventListener('click', () => {
+  setMenu(!navLinks.classList.contains('open'));
 });
 
+// Tapping a link closes the menu, then the browser jumps to the section.
 navLinks.querySelectorAll('a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    menuToggle.setAttribute('aria-expanded', false);
-  });
+  link.addEventListener('click', () => setMenu(false));
 });
 
-// ----- 3. Reveal on scroll -----
-const observer = new IntersectionObserver(
+// ----- 3. Fade in on scroll -----
+// Every .reveal element gets .visible the first time it enters the screen,
+// then we stop watching it.
+const revealWatcher = new IntersectionObserver(
   (entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('visible');
-        observer.unobserve(entry.target);
-      }
-    });
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('visible');
+      revealWatcher.unobserve(entry.target);
+    }
   },
   { threshold: 0.12 }
 );
 
-document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+document.querySelectorAll('.reveal').forEach((el) => revealWatcher.observe(el));
