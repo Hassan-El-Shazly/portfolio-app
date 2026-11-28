@@ -22,6 +22,17 @@ Open it once online first: that visit fills the cache. After that it opens from 
 
 When you change a cached file, bump `VERSION` in `sw.js` so the old cache is deleted.
 
+## Run it locally
+
+```bash
+git clone https://github.com/Hassan-El-Shazly/portfolio-app.git
+cd portfolio-app
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+The service worker only registers on `localhost` or HTTPS, so use the local server (not `file://`) when testing the offline part.
+
 ## Credits
 
 Fonts: Space Grotesk, Inter and JetBrains Mono from Google Fonts. Photos from Unsplash.
