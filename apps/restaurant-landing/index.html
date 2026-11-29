@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tasty Bites | Kitchen &amp; Table, Cairo</title>
+  <meta name="description" content="Tasty Bites is a fictional restaurant landing page, a practice project by Hassan El Shazly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar" id="navbar">
+    <a href="#home" class="logo">Tasty Bites<small>Kitchen &amp; Table</small></a>
+    <nav id="nav-links" class="nav-links">
+      <a href="#story">Story</a>
+      <a href="#menu">Menu</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#visit">Visit</a>
+      <a href="#book" class="nav-cta">Book a table</a>
+    </nav>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <p class="eyebrow">Maadi, Cairo &middot; Open since 2009</p>
+      <h1>Slow cooking.<br /><em>Loud</em> laughter.</h1>
+      <p class="hero-text">A neighbourhood kitchen where the grill is lit by noon and nothing leaves the pass before it is ready.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn btn-solid">Read the menu</a>
+        <a href="#book" class="btn btn-line">Book a table</a>
+      </div>
+    </div>
+    <p class="hero-note">Dinner service<br /><strong>5 pm &ndash; midnight</strong></p>
+  </section>
+
+  <section id="story" class="section story">
+    <figure class="story-photo reveal">
+      <img src="img/12-table.jpg" alt="A dinner table set with plates, glasses and candles" loading="lazy" />
+      <figcaption>Table nine, most Fridays.</figcaption>
+    </figure>
+    <div class="story-text reveal">
+      <p class="eyebrow">Our story</p>
+      <h2>Three generations, one small kitchen</h2>
+      <p>Tasty Bites began as Friday lunches at a family flat. The recipes were written on the back of electricity bills, and a few of them still are.</p>
+      <p>We cook over charcoal, buy vegetables from the same two growers every week, and bake bread twice a day. Come hungry, stay for the tea.</p>
+      <p class="signature">The kitchen team</p>
+    </div>
+  </section>
+
+  <section id="menu" class="section menu">
+    <div class="menu-head reveal">
+      <p class="eyebrow">The menu</p>
+      <h2>Tonight, from the pass</h2>
+    </div>
+
+    <div class="menu-layout">
+      <ul class="menu-list reveal">
+        <li>
+          <div class="dish-line"><h3>Mezze board</h3><span class="leader"></span><span class="price">145</span></div>
+          <p>Grilled flatbread, tahini, baba ghanoush, pickled turnip, olives.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Charcoal ribs</h3><span class="leader"></span><span class="price">285</span></div>
+          <p>Slow-cooked, glazed with date molasses, sliced tomato, fries.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Pan-seared salmon</h3><span class="leader"></span><span class="price">260</span></div>
+          <p>Wilted greens, warm herb salsa, lemon butter.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Lemon herb rice pan</h3><span class="leader"></span><span class="price">190</span></div>
+          <p>Saffron rice, parsley, charred lemon. Add shrimp for 70.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Harvest salad</h3><span class="leader"></span><span class="price">105</span></div>
+          <p>Red onion, olives, walnuts, feta, pomegranate dressing.</p>
+        </li>
+        <li>
+          <div class="dish-line"><h3>Grilled chicken bowl</h3><span class="leader"></span><span class="price">150</span></div>
+          <p>Egg, corn, cucumber, red cabbage, sesame dressing.</p>
+        </li>
+        <li class="sweet">
+          <div class="dish-line"><h3>Um Ali</h3><span class="leader"></span><span class="price">60</span></div>
+          <p>Warm milk pastry, nuts, a browned top. Baked to order.</p>
+        </li>
+        <li class="menu-foot">Prices in EGP. Sample menu for a fictional restaurant.</li>
+      </ul>
+
+      <div class="menu-photos">
+        <img class="reveal" src="img/8-ribs.jpg" alt="Glazed ribs on a wooden board with tomatoes and fries" loading="lazy" />
+        <img class="reveal" src="img/11-salmon.jpg" alt="Seared salmon on a plate with greens" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="quote-band">
+    <blockquote class="reveal">
+      <p>&ldquo;The ribs were gone in ten minutes and nobody talked until the plate was clean.&rdquo;</p>
+      <footer>Sample review, written for this demo</footer>
+    </blockquote>
+  </section>
+
+  <section id="gallery" class="section gallery">
+    <div class="menu-head reveal">
+      <p class="eyebrow">From the kitchen</p>
+      <h2>A few plates</h2>
+    </div>
+    <div class="gallery-grid">
+      <img class="g1 reveal" src="img/3-cafe.jpg" alt="Industrial style cafe interior with plants" loading="lazy" />
+      <img class="g2 reveal" src="img/6-mezze.jpg" alt="Grilled bread and dip on a wooden plate" loading="lazy" />
+      <img class="g3 reveal" src="img/9-rice.jpg" alt="Rice pan with lemon wedges and herbs" loading="lazy" />
+      <img class="g4 reveal" src="img/2-brunch.jpg" alt="Hands sharing a table of brunch plates" loading="lazy" />
+      <img class="g5 reveal" src="img/4-cake.jpg" alt="Slice of raspberry cake on a dark plate" loading="lazy" />
+    </div>
+  </section>
+
+  <section id="visit" class="section visit">
+    <div class="visit-card reveal">
+      <h2>Come by</h2>
+      <p>12 Example Street, Maadi, Cairo<br /><span class="muted">(a made-up address, this restaurant is fictional)</span></p>
+      <table class="hours">
+        <caption class="sr-only">Opening hours</caption>
+        <tr><th>Sun &ndash; Wed</th><td>1 pm &ndash; 11 pm</td></tr>
+        <tr><th>Thu &ndash; Sat</th><td>1 pm &ndash; 1 am</td></tr>
+        <tr class="today-row"><th>Today</th><td id="today-status">Checking&hellip;</td></tr>
+      </table>
+    </div>
+
+    <div id="book" class="book-card reveal">
+      <h2>Book a table</h2>
+      <p class="muted">Leave your details, we will call to confirm. (This form does not send anything.)</p>
+      <form id="booking-form" novalidate>
+        <label>Name<input type="text" id="name" autocomplete="name" /></label>
+        <label>Phone<input type="tel" id="phone" placeholder="01xxxxxxxxx" autocomplete="tel" /></label>
+        <label>Guests<input type="number" id="guests" min="1" max="20" value="2" /></label>
+        <button type="submit" class="btn btn-solid">Request booking</button>
+        <p id="form-message" class="form-message" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Tasty Bites is a fictional restaurant. A practice project by Hassan El Shazly, built with HTML, CSS and a little JavaScript.</p>
+    <p class="credit">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (free to use under the Unsplash License). Fonts: Fraunces and DM Sans from Google Fonts.</p>
+  </footer>
+
+  <script src="script.js"></script>
+<style>.app-back{display:none}@media (display-mode:standalone){.app-back{display:inline-flex;position:fixed;left:12px;bottom:12px;z-index:99999;padding:10px 14px;border-radius:999px;background:#101216;color:#f5b04c;border:1px solid #f5b04c;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}}</style><a class="app-back" href="../../">&larr; Portfolio</a>
+</body>
+</html>
