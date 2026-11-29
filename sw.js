@@ -1,12 +1,12 @@
 // Bump VERSION on every deploy that changes cached files. Old caches are deleted on activate.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `shazly-shell-${VERSION}`;
 const RUNTIME = `shazly-runtime-${VERSION}`;
 const BASE = new URL('./', self.location).pathname; // e.g. /portfolio-app/
 const FILES = [
   '', 'index.html', 'style.css', 'script.js', 'offline.html', 'manifest.webmanifest',
   'img/hassan.jpg', 'img/planner.jpg', 'img/tasty.jpg', 'img/fizzup.jpg',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
+  'icons/7-hs-icon-192.png', 'icons/8-hs-icon-512.png', 'icons/11-hs-apple-touch.png'
 ];
 const SHELL_FILES = FILES.map((f) => BASE + f);
 const OWN = new Set(SHELL_FILES);
