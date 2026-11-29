@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-flavor="berry">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FizzUp | Sparkling soda with real juice</title>
+  <meta name="description" content="FizzUp is a fictional soda brand, a practice landing page by Hassan El Shazly." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="#home" class="logo">FIZZUP</a>
+    <nav id="nav-links" class="nav-links">
+      <a href="#flavors">Flavors</a>
+      <a href="#glass">In the glass</a>
+      <a href="#label">The label</a>
+      <a href="#buy" class="nav-cta">Find a can</a>
+    </nav>
+    <button id="menu-toggle" class="menu-toggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-copy">
+      <p class="tag">Real juice &middot; Less sugar &middot; More bubbles</p>
+      <h1>Pop.<br />Sip.<br /><span id="flavor-word">Berry.</span></h1>
+      <p class="hero-text">A sparkling soda made with 20% real fruit juice and 40% less sugar than the usual can.</p>
+      <a href="#flavors" class="btn">Pick a flavor</a>
+    </div>
+
+    <!-- The can is drawn with CSS only (no image) -->
+    <div class="can-stage" aria-hidden="true">
+      <div class="can-shadow"></div>
+      <div class="can">
+        <div class="can-rim"></div>
+        <div class="can-body">
+          <span class="can-brand">FizzUp</span>
+          <span class="can-flavor" id="can-flavor">Berry blast</span>
+          <span class="can-size">330 ml</span>
+        </div>
+        <div class="can-shine"></div>
+      </div>
+      <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span><span class="bubble b4"></span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>REAL JUICE</span><span>&bull;</span><span>40% LESS SUGAR</span><span>&bull;</span><span>RECYCLABLE CAN</span><span>&bull;</span><span>ICE COLD</span><span>&bull;</span>
+      <span>REAL JUICE</span><span>&bull;</span><span>40% LESS SUGAR</span><span>&bull;</span><span>RECYCLABLE CAN</span><span>&bull;</span><span>ICE COLD</span><span>&bull;</span>
+    </div>
+  </div>
+
+  <section id="flavors" class="section flavors">
+    <h2>Three flavors.<br />One mood each.</h2>
+    <p class="section-sub">Click a flavor. The whole page changes color, and it is only one HTML attribute doing it.</p>
+    <div class="flavor-picker" role="group" aria-label="Choose a flavor">
+      <button aria-pressed="true" class="flavor-btn active" data-flavor="berry" data-word="Berry." data-name="Berry blast" data-desc="Dark blackcurrant and blueberry, with a sharp finish. Best over ice."><i class="dot"></i>Berry Blast</button>
+      <button aria-pressed="false" class="flavor-btn" data-flavor="citrus" data-word="Citrus." data-name="Citrus pop" data-desc="Lemon, orange and a little grapefruit. Bright, sour, wide awake."><i class="dot"></i>Citrus Pop</button>
+      <button aria-pressed="false" class="flavor-btn" data-flavor="melon" data-word="Melon." data-name="Melon wave" data-desc="Watermelon with a hint of mint. Tastes like a hot afternoon, in a good way."><i class="dot"></i>Melon Wave</button>
+    </div>
+    <p id="flavor-desc" class="flavor-desc">Dark blackcurrant and blueberry, a sharp finish. Best over ice.</p>
+  </section>
+
+  <section id="glass" class="section glass">
+    <figure class="glass-photo big reveal">
+      <img src="img/13-iced.jpg" alt="A tall glass of iced tea with lime on a wooden board" loading="lazy" />
+      <figcaption>Serve it cold, with a wedge of lime.</figcaption>
+    </figure>
+    <div class="glass-copy reveal">
+      <h2>Made to be poured over ice</h2>
+      <p>Fruit first, fizz second. FizzUp keeps the bubbles fine, so a glass stays lively to the last sip, not just the first.</p>
+      <p>Mix it with sparkling water for a lighter drink, or use it as the base for a party jug.</p>
+    </div>
+    <figure class="glass-photo small reveal">
+      <img src="img/14-juices.jpg" alt="Jars of orange, green and berry juice with straws" loading="lazy" />
+      <figcaption>Fresh juice colors, no dyes.</figcaption>
+    </figure>
+  </section>
+
+  <section id="label" class="section label-section">
+    <h2>Read the label</h2>
+    <div class="label-wrap">
+      <table class="label reveal">
+        <caption>Per 330 ml can (sample values for this demo)</caption>
+        <tr><th>Fruit juice</th><td>20%</td></tr>
+        <tr><th>Sugar</th><td>9 g</td></tr>
+        <tr><th>Calories</th><td>45 kcal</td></tr>
+        <tr><th>Colors</th><td>from fruit</td></tr>
+        <tr><th>Caffeine</th><td>0 mg</td></tr>
+      </table>
+      <ol class="steps reveal">
+        <li><b>01</b> Chill the can for two hours.</li>
+        <li><b>02</b> Fill a glass with ice.</li>
+        <li><b>03</b> Pour slowly down the side.</li>
+        <li><b>04</b> Do not shake it. Please.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="buy" class="section buy">
+    <div class="buy-card reveal">
+      <h2>Coming to a fridge near you</h2>
+      <p>FizzUp is not a real product, so there is nothing to buy. But if it were, a can would cost</p>
+      <p class="price">15 EGP</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>FizzUp is a fictional brand. A practice project by Hassan El Shazly, built with HTML, CSS and a little JavaScript.</p>
+    <p>Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Unsplash License). Fonts: Anton and Manrope from Google Fonts.</p>
+  </footer>
+
+  <script src="script.js"></script>
+<style>.app-back{display:none}@media (display-mode:standalone){.app-back{display:inline-flex;position:fixed;left:12px;bottom:12px;z-index:99999;padding:10px 14px;border-radius:999px;background:#101216;color:#f5b04c;border:1px solid #f5b04c;font:600 14px system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}}</style><a class="app-back" href="../../">&larr; Portfolio</a>
+</body>
+</html>
