@@ -1,5 +1,5 @@
 // Bump VERSION on every deploy that changes cached files. Old caches are deleted on activate.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const SHELL = `shazly-shell-${VERSION}`;
 const RUNTIME = `shazly-runtime-${VERSION}`;
 const BASE = new URL('./', self.location).pathname; // e.g. /portfolio-app/
@@ -22,6 +22,7 @@ const SHELL_FILES = FILES.map((f) => BASE + f);
 
 // Google Fonts used by the pages. Saved at install so text looks right offline from the first run.
 const FONT_CSS = [
+  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap',
   'https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap',
   'https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;600;800&display=swap',
   'https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap'
@@ -64,7 +65,7 @@ self.addEventListener('fetch', (e) => {
 
   // Google Fonts: cache first (saved at install), update in the background.
   if (url.hostname === 'fonts.googleapis.com' || url.hostname === 'fonts.gstatic.com') {
-    e.respondWith(staleWhileRevalidate(req, RUNTIME));
+    e.respondWith(staleWhileRevalidate(req, RUNTIME, false));
     return;
   }
   // Only handle this app's own files.
@@ -83,12 +84,12 @@ self.addEventListener('fetch', (e) => {
     );
     return;
   }
-  e.respondWith(staleWhileRevalidate(req, SHELL));
+  e.respondWith(staleWhileRevalidate(req, SHELL, true));
 });
 
-function staleWhileRevalidate(req, cacheName) {
+function staleWhileRevalidate(req, cacheName, ignoreSearch) {
   return caches.open(cacheName).then((cache) =>
-    cache.match(req, { ignoreSearch: true }).then((hit) => {
+    cache.match(req, { ignoreSearch }).then((hit) => {
       const net = fetch(req).then((res) => {
         if (res && (res.ok || res.type === 'opaque')) cache.put(req, res.clone());
         return res;
