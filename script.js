@@ -1,5 +1,5 @@
 // Portfolio - the only three things JavaScript does here.
-// 1. Light / dark theme button (the saved theme is applied early, in the <head> script in index.html)
+// 1. Light / dark theme, remembered in localStorage
 // 2. Mobile menu open and close
 // 3. Sections fade in when they scroll into view
 
@@ -8,20 +8,12 @@
 const html = document.documentElement;
 const themeButton = document.getElementById('theme-toggle');
 
-// The button label says where a click takes you, so screen reader users hear the same thing as sighted users.
-function setThemeLabel() {
-  const nextTheme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-  themeButton.setAttribute('aria-label', `Switch to ${nextTheme} theme`);
-}
-
-setThemeLabel();
+html.dataset.theme = localStorage.getItem('theme') || 'dark';
 
 themeButton.addEventListener('click', () => {
   const nextTheme = html.dataset.theme === 'dark' ? 'light' : 'dark';
   html.dataset.theme = nextTheme;
-  setThemeLabel();
-  // Saving can fail in private mode; the theme still changes for this visit.
-  try { localStorage.setItem('theme', nextTheme); } catch (e) {}
+  localStorage.setItem('theme', nextTheme);
 });
 
 // ----- 2. Mobile menu -----
@@ -41,14 +33,6 @@ menuButton.addEventListener('click', () => {
 // Tapping a link closes the menu, then the browser jumps to the section.
 navLinks.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setMenu(false));
-});
-
-// The Escape key closes the open menu.
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
-    setMenu(false);
-    menuButton.focus();
-  }
 });
 
 // ----- 3. Fade in on scroll -----
