@@ -35,6 +35,13 @@ img { display: block; max-width: 100%; }
 h1, h2, h3 { font-family: var(--head); color: var(--heading); line-height: 1.1; }
 .mono { font-family: var(--mono); }
 
+/* Keyboard focus: a clear outline on every link and button */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* "Skip to content" link: hidden until it gets keyboard focus */
+.skip-link { position: absolute; left: 16px; top: -60px; z-index: 50; padding: 10px 16px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; transition: top 0.2s; }
+.skip-link:focus { top: 12px; }
+
 /* ----- Navbar ----- */
 .navbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 14px 6%; background: color-mix(in srgb, var(--bg) 86%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .logo { font-family: var(--mono); font-weight: 500; font-size: 1.05rem; text-decoration: none; color: var(--heading); }
@@ -132,10 +139,11 @@ html[data-theme='dark'] .icon-moon, html[data-theme='light'] .icon-sun { display
 .footer { text-align: center; padding: 30px 6%; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.85rem; }
 .footer a { color: var(--accent); }
 
-.reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* Hidden only when JavaScript is on (the .js class is set in <head>), so content still shows without it. */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
 /* the project card also has a hover transform, so the visible state must not fight it */
-.project.reveal.visible { transition: opacity 0.6s, transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
+.js .project.reveal.visible { transition: opacity 0.6s, transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
 
 /* ----- Responsive ----- */
 @media (max-width: 860px) {
@@ -158,7 +166,8 @@ html[data-theme='dark'] .icon-moon, html[data-theme='light'] .icon-sun { display
 }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  html { scroll-behavior: auto; }
+  .js .reveal { opacity: 1; transform: none; }
   .btn:hover, .icon-btn:hover, .nav-links a:hover, .nav-links a:hover .nav-icon, .skill-group li:hover,
   .project:hover, .project:hover .thumb img, .project-links a:hover, .portrait:hover .portrait-frame img,
   .facts div:hover, .timeline li:hover, .timeline li:hover::before, .logo:hover .logo-icon { transform: none !important; }
