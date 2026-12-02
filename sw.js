@@ -1,5 +1,5 @@
 // Bump VERSION on every deploy that changes cached files. Old caches are deleted on activate.
-const VERSION = 'v5';
+const VERSION = 'v4';
 const SHELL = `shazly-shell-${VERSION}`;
 const RUNTIME = `shazly-runtime-${VERSION}`;
 const BASE = new URL('./', self.location).pathname; // e.g. /portfolio-app/
