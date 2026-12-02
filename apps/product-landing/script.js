@@ -36,7 +36,16 @@ const navLinks = document.getElementById('nav-links');
 function setMenu(open) {
   navLinks.classList.toggle('open', open);
   menuButton.setAttribute('aria-expanded', open);
+  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu'); // the button names what it will do
 }
+
+// Escape closes the menu and puts focus back on the button that opened it.
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && navLinks.classList.contains('open')) {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 
 menuButton.addEventListener('click', () => {
   setMenu(!navLinks.classList.contains('open'));
